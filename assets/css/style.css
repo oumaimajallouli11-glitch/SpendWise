@@ -1,0 +1,847 @@
+
+/* SpendWise - Style global */
+
+:root {
+    --primary: #10b981;
+    --primary-dark: #047857;
+    --dark: #0f172a;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Structure des pages */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-brand {
+    width: 45%;
+    background: var(--dark);
+    color: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-logo {
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.brand-logo span {
+    color: var(--primary);
+}
+
+.auth-brand h1 {
+    font-size: 40px;
+    line-height: 1.3;
+}
+
+.auth-brand p {
+    color: #94a3b8;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.auth-content {
+    width: 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 40px;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-form h2 {
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* Formulaires */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input:not([type="checkbox"]):not([type="hidden"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #10b98120;
+}
+
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+/* Boutons */
+
+.btn-spendwise {
+    display: inline-block;
+    width: 100%;
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-spendwise:hover {
+    background: #065f46;
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* Messages */
+
+.alert-error {
+    padding: 14px;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert-success {
+    padding: 14px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* Tableau de bord provisoire */
+
+.dashboard-test {
+    max-width: 700px;
+    margin: 60px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.dashboard-test .btn-spendwise {
+    width: auto;
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .auth-brand {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .auth-brand h1 {
+        font-size: 26px;
+    }
+
+    .brand-logo {
+        margin-bottom: 15px;
+    }
+
+    .auth-content {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .dashboard-test {
+        margin: 20px;
+        padding: 25px;
+    }
+
+}
+
+/* ==================================
+   SpendWise - Interface de gestion
+   ================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menu latéral */
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #0f172a;
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.sidebar-logo span,
+.sidebar-logo i {
+    color: #10b981;
+}
+
+.menu-title {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    padding-left: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: normal;
+    transition: background .2s;
+}
+
+.sidebar-menu a:hover {
+    background: #1e293b;
+    color: white;
+}
+
+.sidebar-menu a.active {
+    background: #047857;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout-button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #fca5a5;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #7f1d1d;
+    color: white;
+}
+
+/* Contenu principal */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête */
+
+.top-header {
+    background: white;
+    padding: 22px 30px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-header h2 {
+    font-size: 23px;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.user-profile i {
+    font-size: 25px;
+    color: #64748b;
+}
+
+.page-content {
+    padding: 30px;
+    flex: 1;
+}
+
+/* Cartes */
+
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.03);
+}
+
+.content-card h3 {
+    font-size: 19px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* Indicateurs financiers */
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.stat-income {
+    color: #047857;
+}
+
+.stat-expense {
+    color: #dc2626;
+}
+
+/* Formulaires de gestion */
+
+.page-content .form-control,
+.page-content .form-select {
+    min-height: 45px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.page-content .btn-spendwise {
+    width: auto;
+    padding: 12px 20px;
+}
+
+/* Tableaux */
+
+.table th {
+    font-size: 13px;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 15px;
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.type-depense {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.type-revenu {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Pied de page */
+
+.app-footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-menu a {
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .top-header {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+    .content-card {
+        padding: 15px;
+    }
+
+}
+
+/* ==================================
+   SpendWise - Gestion des transactions
+   ================================== */
+
+.transaction-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.transaction-heading h3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.transaction-form-card {
+    max-width: 950px;
+}
+
+.transaction-form-card label {
+    margin-bottom: 10px;
+}
+
+.transaction-form-card textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Montants */
+
+.amount-income {
+    color: #047857 !important;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.amount-expense {
+    color: #dc2626 !important;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Domaine */
+
+.domain-label {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* Description */
+
+.transaction-description {
+    max-width: 200px;
+    overflow-wrap: anywhere;
+}
+
+/* Boutons */
+
+.transaction-heading .btn {
+    white-space: nowrap;
+}
+
+.table-responsive td:last-child {
+    white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .transaction-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .transaction-heading .btn {
+        width: 100%;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .transaction-form-card {
+        padding: 15px;
+    }
+
+}
+
+/* ==================================
+   SpendWise - Gestion des budgets
+   ================================== */
+
+.budget-progress {
+    height: 20px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.budget-progress .progress-bar {
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.budget-progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.budget-summary {
+    background: #ffffff;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.budget-summary h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.budget-summary .progress {
+    height: 16px;
+    border-radius: 20px;
+}
+
+.budget-period {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.budget-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 10px;
+}
+
+.budget-detail:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+
+    .budget-summary {
+        padding: 15px;
+    }
+
+    .budget-progress-info {
+        font-size: 12px;
+    }
+
+}
+
+/* ==================================
+   SpendWise - Statistiques
+   ================================== */
+
+.chart-card {
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.chart-card h3 {
+    margin-bottom: 8px;
+}
+
+.chart-card p {
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+.chart-large {
+    height: 350px;
+}
+
+.chart-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.chart-empty {
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Espacement des graphiques */
+
+.page-content > .row.g-4 {
+    margin-bottom: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .chart-container {
+        height: 270px;
+    }
+
+    .chart-large {
+        height: 280px;
+    }
+
+    .chart-card h3 {
+        font-size: 17px;
+    }
+
+    .chart-empty {
+        min-height: 270px;
+    }
+
+}
+/* ==================================
+   SpendWise - Finalisation
+   ================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.sidebar {
+    overflow-y: auto;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    transition: background-color .2s,
+                border-color .2s,
+                box-shadow .2s;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #10b981;
+    outline-offset: 3px;
+}
+
+.stat-card {
+    transition: transform .2s,
+                box-shadow .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .07);
+}
+
+.stat-card h3 {
+    overflow-wrap: anywhere;
+}
+
+::selection {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+@media (max-width: 480px) {
+
+    .page-content {
+        padding: 12px;
+    }
+
+    .top-header h2 {
+        font-size: 18px;
+    }
+
+    .user-profile {
+        font-size: 12px;
+    }
+
+    .content-card {
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .table td,
+    .table th {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .page-content .btn-spendwise {
+        max-width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
