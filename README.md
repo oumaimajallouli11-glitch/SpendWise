@@ -1,148 +1,79 @@
-
 # SpendWise
 
-## Présentation du projet
+Application web de gestion des dépenses personnelles et professionnelles, réalisée dans le cadre d'un projet académique en trinôme (année universitaire 2026–2027).
 
-SpendWise est une application web de gestion et de suivi des dépenses personnelles et professionnelles.
-
-Elle permet aux utilisateurs de gérer leurs revenus, leurs dépenses, leurs catégories de transactions et leurs budgets mensuels, tout en consultant des statistiques financières.
-
-Ce projet académique est réalisé par un trinôme dans le cadre d'un contrôle commun à trois modules :
-
-- Conception des systèmes d'information : Merise 1 et Merise 2.
-- Développement numérique : HTML, CSS et JavaScript.
-- Développement PHP : framework Laravel.
+SpendWise permet de centraliser les transactions financières, de suivre les budgets mensuels et de consulter les indicateurs financiers dans un espace personnel.
 
 ## Fonctionnalités
 
-- Inscription et authentification des utilisateurs.
-- Tableau de bord financier.
-- Gestion des catégories.
+- Inscription, connexion et déconnexion.
+- Gestion des catégories de revenus et de dépenses.
 - Ajout, modification et suppression des transactions.
-- Gestion des revenus et des dépenses.
-- Distinction entre transactions personnelles et professionnelles.
+- Distinction entre les domaines personnel et professionnel.
 - Filtrage des transactions par type, domaine et période.
-- Gestion des budgets mensuels.
-- Suivi du dépassement du budget.
-- Consultation des statistiques et graphiques.
-- Interface responsive adaptée aux ordinateurs et aux mobiles.
+- Définition et suivi du budget mensuel, avec alerte de dépassement.
+- Tableau de bord et statistiques financières.
+- Interface adaptée aux ordinateurs et aux mobiles.
 
-## Technologies utilisées
+## Technologies
 
-| Technologie | Utilisation |
-|---|---|
-| HTML5 | Structure des interfaces |
-| CSS3 | Mise en forme et design |
-| JavaScript | Interactivité |
-| Bootstrap | Composants et interface responsive |
-| Chart.js | Graphiques statistiques |
-| PHP | Développement côté serveur |
-| Laravel 13 | Framework backend |
-| Blade | Moteur de templates |
-| Eloquent ORM | Manipulation des données |
-| MySQL / MariaDB | Base de données |
-| XAMPP | Environnement de développement local |
-| Merise | Analyse et conception |
-| Git et GitHub | Gestion des versions |
+| Partie | Technologies |
+| --- | --- |
+| Conception | Merise : MCD, MLD, MCT, MCTA, MOT, CVO et MPD |
+| Backend | PHP 8.5, Laravel 13, Eloquent, architecture MVC |
+| Interface | Blade, HTML, CSS, JavaScript, Bootstrap |
+| Base de données | MySQL/MariaDB, phpMyAdmin |
+| Développement | Composer, npm, Vite, XAMPP, Git |
 
-## Architecture du projet
+## Installation locale
 
-L'application repose sur l'architecture MVC (Modèle, Vue, Contrôleur).
+Les instructions ci-dessous concernent la version Laravel du projet (branche `laravel`). Ouvrir un terminal PowerShell dans le dossier qui contient le fichier `artisan`, après avoir récupéré ou extrait le code de la version remise.
 
-- Modèle : gestion des données et des relations.
-- Vue : affichage des interfaces utilisateur avec Blade.
-- Contrôleur : traitement des requêtes et logique métier.
+### 1. Prérequis
 
-## Structure du projet
+- PHP compatible avec Laravel 13 (PHP 8.5 utilisé pendant le développement).
+- Composer 2.
+- Node.js et npm.
+- XAMPP ou un serveur MySQL/MariaDB local.
+- Les extensions PHP requises par Composer, notamment `pdo_mysql`.
 
-```text
-SpendWise/
-├── app/
-│   ├── Http/Controllers/
-│   └── Models/
-├── config/
-├── database/
-│   ├── factories/
-│   ├── migrations/
-│   └── seeders/
-├── public/
-│   ├── css/
-│   └── js/
-├── resources/
-│   └── views/
-├── routes/
-│   └── web.php
-├── storage/
-├── tests/
-├── .env.example
-├── artisan
-├── composer.json
-└── README.md
+Vérifier l'environnement :
+
+```powershell
+php -v
+composer --version
+node -v
+npm -v
+php -m
 ```
 
-## Base de données
+### 2. Installer les dépendances
 
-La base de données spendwise contient quatre tables métier principales :
-
-- utilisateurs
-- categories
-- transactions
-- budgets
-
-Elle contient également les tables techniques nécessaires au fonctionnement de Laravel.
-
-## Prérequis
-
-- PHP compatible avec Laravel 13 (projet développé avec PHP 8.5.13).
-- Composer.
-- MySQL ou MariaDB.
-- XAMPP ou environnement équivalent.
-- Git.
-- Extensions PHP pdo_mysql et intl activées.
-- Node.js et npm pour compiler les ressources frontend si nécessaire.
-
-## Guide d'installation
-
-### 1. Cloner le projet
-
-```bash
-git clone -b laravel https://github.com/oumaimajallouli11-glitch/SpendWise.git
-cd SpendWise
-```
-
-### 2. Installer les dépendances PHP
-
-```bash
+```powershell
 composer install
-```
-
-### 3. Installer les dépendances frontend
-
-```bash
 npm ci
 npm run build
 ```
 
-### 4. Créer le fichier de configuration
+### 3. Configurer l'application
 
-Sous Windows PowerShell :
+Pour une nouvelle installation uniquement, créer le fichier `.env` à partir du modèle et générer la clé :
 
 ```powershell
 Copy-Item .env.example .env
+php artisan key:generate
 ```
 
-### 5. Créer la base de données
+Démarrer MySQL dans XAMPP. Démarrer Apache si phpMyAdmin est utilisé. Dans phpMyAdmin (`http://localhost/phpmyadmin`), créer une base vide nommée `spendwise` avec l'interclassement `utf8mb4_unicode_ci`.
 
-Démarrer MySQL dans XAMPP, puis créer une base de données vide nommée spendwise dans phpMyAdmin.
+Modifier les paramètres correspondants dans `.env` :
 
-### 6. Configurer le fichier .env
-
-```env
+```dotenv
 APP_NAME=SpendWise
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8080
-APP_LOCALE=fr
+SESSION_DRIVER=file
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -150,80 +81,96 @@ DB_PORT=3306
 DB_DATABASE=spendwise
 DB_USERNAME=root
 DB_PASSWORD=
-
-SESSION_DRIVER=file
-CACHE_STORE=file
-QUEUE_CONNECTION=sync
 ```
 
-Adapter les paramètres MySQL selon l'environnement local.
+Adapter les paramètres de connexion à l'environnement local. Le compte root sans mot de passe est un exemple réservé à un environnement de démonstration XAMPP. Vérifier qu'aucune valeur DB_URL ne remplace les paramètres ci-dessus.
 
-### 7. Générer la clé de l'application
-
-```bash
-php artisan key:generate
+```powershell
+php artisan config:clear
 ```
 
-### 8. Créer les tables et les données de démonstration
+### 4. Préparer la base de données
 
-Sur une base de données vide :
+Sur une base vide :
 
-```bash
-php artisan migrate --seed
+```powershell
+php artisan migrate
+php artisan migrate:status
 ```
 
-### 9. Lancer l'application
+Pour ajouter les données de démonstration, si le seeder est disponible, exécuter une seule fois :
 
-```bash
+```powershell
+php artisan db:seed
+```
+
+Une autre méthode consiste à importer l'export SQL complet de la version Laravel remis avec le projet, dans une base vide. Ne pas combiner les deux méthodes sans avoir vérifié l'état des migrations et des données. Ne jamais exécuter `migrate:fresh` sur une base dont les données doivent être conservées.
+
+### 5. Lancer SpendWise
+
+```powershell
 php artisan serve --host=127.0.0.1 --port=8080
 ```
 
-Accéder à l'application :
+Ouvrir [http://127.0.0.1:8080/connexion](http://127.0.0.1:8080/connexion).
 
-http://127.0.0.1:8080
+Créer un compte de test à partir de la page d'inscription pour découvrir l'application. Pour arrêter le serveur, utiliser Ctrl+C.
 
-## Compte de démonstration
+## Structure du projet Laravel
 
-- Email : demo@spendwise.ma
-- Mot de passe : SpendWise123
+```text
+app/
+  Http/           # Contrôleurs et traitement des requêtes
+  Models/         # Modèles Eloquent
+  Providers/      # Fournisseurs de services
+config/           # Configuration
+database/         # Migrations, factories et seeders
+public/           # Point d'entrée et ressources publiques
+resources/        # Vues Blade et ressources front-end
+routes/           # Définition des routes
+storage/          # Journaux, cache et données locales
+tests/            # Tests
+.env.example      # Modèle de configuration locale
+artisan           # Interface en ligne de commande Laravel
+composer.json     # Dépendances PHP
+package.json      # Dépendances front-end
+```
 
-Ce compte contient uniquement des données fictives destinées à la démonstration académique. Il ne doit pas être utilisé en production.
+## Modèle de données
 
-## Sécurité
+Les quatre tables métier sont :
 
-L'application utilise les mécanismes suivants :
+- `utilisateurs` : comptes utilisateur.
+- `categories` : catégories de revenus et de dépenses.
+- `transactions` : opérations financières liées à un utilisateur et à une catégorie.
+- `budgets` : budgets définis par utilisateur, mois et année.
 
-- Hachage des mots de passe.
-- Authentification et gestion des sessions.
-- Protection CSRF des formulaires.
-- Validation des données côté serveur.
-- Protection des routes nécessitant une authentification.
-- Séparation des données par utilisateur.
-- Contraintes d'intégrité de la base de données.
+Les tables techniques Laravel complètent cette structure. Chaque utilisateur dispose de ses propres données et le budget est unique par utilisateur et période.
 
-## Gestion des versions
+## Vérification fonctionnelle
 
-Le dépôt GitHub contient deux branches :
+- [ ] Créer un compte, se connecter et se déconnecter.
+- [ ] Créer une catégorie et une transaction de test.
+- [ ] Vérifier les modifications, les suppressions et les filtres.
+- [ ] Définir un budget et vérifier le calcul du budget restant et son dépassement.
+- [ ] Consulter les indicateurs du tableau de bord et les statistiques.
+- [ ] Vérifier l'affichage mobile.
 
-- main : version initiale développée en PHP natif.
-- laravel : version développée avec le framework Laravel.
+## Documentation et soutenance
 
-## Objectifs pédagogiques
+Le dossier de remise académique contient l'analyse des besoins, les modèles Merise, la base de données, le code source, les captures d'écran, le rapport, la présentation de soutenance et le guide d'installation.
 
-- Appliquer la méthode Merise.
-- Concevoir une base de données relationnelle.
-- Développer une interface ergonomique et responsive.
-- Comprendre l'architecture MVC.
-- Utiliser les modèles, contrôleurs, vues et migrations Laravel.
-- Manipuler les données avec Eloquent ORM.
-- Utiliser Git et GitHub pour la gestion du code source.
+## Sécurité et dépannage
 
-## Contexte académique
+- Ne pas ajouter le fichier `.env`, les mots de passe, les clés ni les journaux contenant des données personnelles au dépôt Git.
+- En cas d'erreur de connexion, vérifier MySQL, le port et la configuration `.env`.
+- En cas d'erreur Vite, relancer `npm ci` puis `npm run build`.
+- En cas d'erreur d'extension PHP, utiliser `php --ini` et `php -m`.
+- En cas d'erreur interne, consulter les journaux dans `storage/logs/`.
+- Le mode debug et les identifiants locaux doivent être adaptés avant tout déploiement public.
 
-Projet réalisé en trinôme.
+## Ressources
 
-Année universitaire : 2026-2027.
-
-## Conclusion
-
-SpendWise rassemble les connaissances acquises en conception, développement numérique et programmation PHP dans une application de gestion financière personnelle et professionnelle.
+- [Documentation Laravel 13](https://laravel.com/docs/13.x/installation)
+- [Migrations](https://laravel.com/docs/13.x/migrations)
+- [Seeders](https://laravel.com/docs/13.x/seeding)
